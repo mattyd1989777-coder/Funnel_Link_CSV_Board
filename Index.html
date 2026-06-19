@@ -1,370 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<title>Funnel Link$</title>
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
-
-body{
-background:#050505;
-color:white;
-overflow-x:hidden;
-min-height:100vh;
-}
-
-/* TOP BAR */
-
-.topbar{
-position:sticky;
-top:0;
-z-index:1000;
-display:flex;
-align-items:center;
-gap:10px;
-padding:10px;
-background:#111;
-border-bottom:1px solid #222;
-}
-
-#clock{
-font-size:14px;
-color:#00e5ff;
-min-width:80px;
-}
-
-#search{
-flex:1;
-padding:10px;
-border:none;
-border-radius:10px;
-background:#222;
-color:white;
-}
-
-#loginBtn{
-padding:10px 15px;
-border:none;
-border-radius:10px;
-background:#ff00d4;
-color:white;
-cursor:pointer;
-}
-
-/* LOGO */
-
-.logoControl{
-position:fixed;
-top:70px;
-left:50%;
-transform:translateX(-50%);
-width:100px;
-height:100px;
-border-radius:50%;
-overflow:hidden;
-background:black;
-border:3px solid #00e5ff;
-box-shadow:0 0 20px #00e5ff;
-z-index:999;
-transition:.3s;
-}
-
-.logoControl.active{
-transform:translateX(-50%) scale(1.15);
-border-color:#ff00d4;
-box-shadow:0 0 25px #ff00d4;
-}
-
-.logoControl img{
-width:100%;
-height:100%;
-object-fit:contain;
-}
-
-/* CARD on background create a filter that goes pitch black and faded black as well as a pitch white and fadee white, as well as trasparent.  */
-
-.profileCard{
-margin:180px auto 20px;
-width:95%;
-max-width:500px;
-
-background:rgba(255,255,255,.08);
-backdrop-filter:blur(12px);
-
-border-radius:25px;
-padding:20px;
-text-align:center;
-
-border:1px solid rgba(255,255,255,.2);
-}
-
-#profileImg{
-width:220px;
-height:220px;
-object-fit:cover;
-border-radius:20px;
-margin-bottom:15px;
-}
-
-#title{
-font-size:30px;
-margin-bottom:8px;
-}
-
-#status{
-opacity:.8;
-margin-bottom:15px;
-}
-
-#visitors{
-margin-bottom:15px;
-color:#00e5ff;
-}
-
-/* BUTTONS */
-
-.btn{
-display:block;
-padding:14px;
-margin:10px auto;
-width:90%;
-text-decoration:none;
-border-radius:12px;
-font-weight:bold;
-}
-
-.primary{
-background:#00e5ff;
-color:black;
-}
-
-.secondary{
-background:#ff00d4;
-color:white;
-}
-
-.download{
-width:90%;
-padding:14px;
-margin-top:15px;
-border:none;
-border-radius:12px;
-background:red;
-color:white;
-cursor:pointer;
-}
-
-/* QR */
-
-#qrPanel{
-display:none;
-margin-top:20px;
-}
-
-#qr{
-width:220px;
-}
-
-/* LEAD POPUP */
-
-.popup{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.8);
-display:flex;
-justify-content:center;
-align-items:center;
-z-index:5000;
-}
-
-.popupContent{
-width:90%;
-max-width:400px;
-background:#111;
-padding:25px;
-border-radius:20px;
-text-align:center;
-}
-
-.popupContent h2{
-margin-bottom:15px;
-}
-
-.popupContent input{
-width:100%;
-padding:12px;
-margin-bottom:10px;
-border:none;
-border-radius:10px;
-background:#222;
-color:white;
-}
-
-.popupContent button{
-width:100%;
-padding:12px;
-border:none;
-border-radius:10px;
-background:#00e5ff;
-font-weight:bold;
-cursor:pointer;
-}
-
-/* SWIPE HINT */
-
-.swipeHint{
-text-align:center;
-padding:15px;
-opacity:.5;
-}
-
-/* MOBILE */
-
-@media(max-width:600px){
-
-.logoControl{
-width:80px;
-height:80px;
-}
-
-.profileCard{
-margin-top:150px;
-}
-
-#profileImg{
-width:180px;
-height:180px;
-}
-
-#title{
-font-size:24px;
-}
-
-}
-
-</style>
-</head>
-<body>
-
-<div class="topbar">
-
-<div id="clock"></div>
-
-<input
-id="search"
-placeholder="Search Funnels">
-
-<button id="loginBtn">
-Login
-</button>
-
-</div>
-
-<div class="logoControl" id="logoControl">
-
-<!-- Replace with your logo file -->
-<img src="Funnel_Link$.png">
-
-</div>
-
-<div class="profileCard">
-
-<div id="visitors">
-Visitors: 0
-</div>
-
-<img
-id="profileImg"
-src="https://picsum.photos/400?1">
-
-<h2 id="title">
-Funnel Link$
-</h2>
-
-<p id="status">
-Web Funnel • Live
-</p>
-
-<a href="#" class="btn primary">
-Visit Funnel
-</a>
-
-<a href="#" class="btn secondary">
-Instagram
-</a>
-
-<button
-class="download"
-onclick="downloadCSV()">
-Download CSV
-</button>
-
-<div id="qrPanel">
-
-<h3>QR Code</h3>
-
-<img id="qr">
-
-</div>
-
-</div>
-
-<div class="swipeHint">
-⬅ Swipe Profiles ➡
-</div>
-
-<!-- LEAD POPUP -->
-
-<div class="popup" id="popup">
-
-<div class="popupContent">
-
-<h2>
-Join Funnel List
-</h2>
-
-<input
-type="email"
-id="email"
-placeholder="Email">
-
-<input
-type="tel"
-id="phone"
-placeholder="Phone">
-
-<button onclick="saveLeadForm()">
-Submit
-</button>
-
-</div>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<title>Funnel Link$</title>
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
-
-body{
+dy{
 background:#050505;
 color:white;
 overflow-x:hidden;
@@ -1327,3 +961,406 @@ loadChannel(0);
 
 </body>
   </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Funnel Link Switchboard</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:#fff;
+display:flex;
+height:100vh;
+overflow:hidden;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:220px;
+background:#000;
+border-right:1px solid #222;
+display:flex;
+flex-direction:column;
+}
+
+.sidebar h2{
+text-align:center;
+color:#00e5ff;
+padding:15px;
+}
+
+.sidebar button{
+padding:12px;
+background:none;
+border:none;
+color:#fff;
+text-align:left;
+cursor:pointer;
+border-bottom:1px solid #111;
+}
+
+.sidebar button:hover{
+background:#1a1a1a;
+}
+
+/* MAIN */
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.topbar{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+padding:10px;
+background:#141414;
+border-bottom:1px solid #222;
+}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:6px;
+background:#00e5ff;
+font-weight:bold;
+cursor:pointer;
+}
+
+input,select{
+padding:6px;
+background:#111;
+color:#fff;
+border:1px solid #333;
+}
+
+/* TABLE */
+.tableWrap{
+flex:1;
+overflow:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:1200px;
+}
+
+th,td{
+border:1px solid #222;
+padding:6px;
+}
+
+td input{
+width:100%;
+background:#111;
+color:#fff;
+border:none;
+padding:6px;
+}
+
+.qrPreview{
+width:80px;
+height:80px;
+object-fit:cover;
+border:1px solid #333;
+}
+
+/* PROFILE PREVIEW */
+.preview{
+padding:10px;
+border-top:1px solid #222;
+background:#0f0f0f;
+}
+
+.small{
+font-size:12px;
+color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>FUNNEL</h2>
+
+<button onclick="setView('table')">Switchboard</button>
+<button onclick="setView('profile')">Profile Preview</button>
+<button onclick="setView('qr')">QR Editor</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="topbar">
+
+<button onclick="addRow()">Add Row</button>
+<button onclick="saveLocal()">Save Local</button>
+<button onclick="exportCSV()">Export CSV</button>
+<input type="file" onchange="importCSV(event)">
+
+<select id="pageSelect" onchange="changePage()">
+<option value="1">Page 1</option>
+<option value="2">Page 2</option>
+<option value="3">Page 3</option>
+</select>
+
+</div>
+
+<div class="tableWrap" id="view"></div>
+
+<div class="preview" id="preview">
+<div><b>Profile Preview</b></div>
+<div class="small" id="previewText">Select a row</div>
+</div>
+
+</div>
+
+<script>
+
+/* =========================
+DATA (PRIVATE CSV MEMORY)
+========================= */
+
+let data = JSON.parse(localStorage.getItem("funnelCSV")) || [];
+
+let page = 1;
+let rowsPerPage = 100;
+let selectedRow = null;
+
+/* INIT DEFAULT */
+if(data.length === 0){
+for(let i=0;i<100;i++){
+data.push({
+userId:"U"+(i+1),
+hexId:generateHex(),
+email:"",
+phone:"",
+name:"",
+image:"",
+bio:"",
+link:"",
+standardQR:"",
+hexQR:"",
+uploadedQR:"",
+qrMode:"STANDARD"
+});
+}
+}
+
+/* =========================
+HEX ID
+========================= */
+function generateHex(){
+return Math.random().toString(16).substring(2,10).toUpperCase();
+}
+
+/* =========================
+RENDER TABLE
+========================= */
+function render(){
+
+let start = (page-1)*rowsPerPage;
+let end = start + rowsPerPage;
+
+let slice = data.slice(start,end);
+
+let html = "<table><tr>";
+
+let cols = Object.keys(data[0]);
+
+cols.forEach(c=>{
+html += "<th>"+c+"</th>";
+});
+
+html += "</tr>";
+
+slice.forEach((row,i)=>{
+
+let realIndex = start + i;
+
+html += "<tr onclick='selectRow("+realIndex+")'>";
+
+cols.forEach(c=>{
+
+if(c.includes("QR")){
+html += `<td><img class='qrPreview' src='${row[c]||""}'></td>`;
+}else{
+html += `<td>
+<input value="${row[c]}"
+oninput="updateCell(${realIndex},'${c}',this.value)">
+</td>`;
+}
+
+});
+
+html += "</tr>";
+});
+
+html += "</table>";
+
+document.getElementById("view").innerHTML = html;
+}
+
+/* =========================
+UPDATE CELL
+========================= */
+function updateCell(i,key,value){
+data[i][key] = value;
+}
+
+/* =========================
+SELECT ROW
+========================= */
+function selectRow(i){
+selectedRow = i;
+updatePreview();
+}
+
+/* =========================
+PROFILE PREVIEW
+========================= */
+function updatePreview(){
+
+if(selectedRow===null) return;
+
+let u = data[selectedRow];
+
+document.getElementById("previewText").innerHTML = `
+Name: ${u.name}<br>
+Email: ${u.email}<br>
+Phone: ${u.phone}<br>
+Hex: ${u.hexId}<br>
+Link: ${u.link}
+`;
+}
+
+/* =========================
+QR GENERATION
+========================= */
+function generateQR(type){
+
+if(selectedRow===null) return;
+
+let u = data[selectedRow];
+
+let base = "https://funnellink.com/u/"+u.hexId;
+
+if(type==="STANDARD") u.standardQR = base;
+if(type==="HEX") u.hexQR = base+"/hex";
+if(type==="CUSTOM") u.uploadedQR = base+"/custom";
+
+render();
+saveLocal();
+}
+
+/* =========================
+UPLOAD QR IMAGE
+========================= */
+function uploadQR(event){
+
+if(selectedRow===null) return;
+
+let file = event.target.files[0];
+let reader = new FileReader();
+
+reader.onload = function(){
+data[selectedRow].uploadedQR = reader.result;
+render();
+saveLocal();
+};
+
+reader.readAsDataURL(file);
+}
+
+/* =========================
+LOCAL SAVE
+========================= */
+function saveLocal(){
+localStorage.setItem("funnelCSV", JSON.stringify(data));
+alert("Saved locally");
+}
+
+/* =========================
+EXPORT CSV
+========================= */
+function exportCSV(){
+
+let keys = Object.keys(data[0]);
+
+let csv = keys.join(",")+"\n";
+
+data.forEach(r=>{
+csv += keys.map(k=>r[k]).join(",")+"\n";
+});
+
+let blob = new Blob([csv],{type:"text/csv"});
+let a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "funnel-link.csv";
+a.click();
+}
+
+/* =========================
+IMPORT CSV
+========================= */
+function importCSV(e){
+
+let file = e.target.files[0];
+let reader = new FileReader();
+
+reader.onload = function(){
+
+let lines = reader.result.split("\n");
+let keys = lines[0].split(",");
+
+data = [];
+
+for(let i=1;i<lines.length;i++){
+let obj = {};
+let parts = lines[i].split(",");
+keys.forEach((k,j)=>{
+obj[k]=parts[j]||"";
+});
+data.push(obj);
+}
+
+render();
+saveLocal();
+};
+
+reader.readAsText(file);
+}
+
+/* =========================
+PAGE SWITCH
+========================= */
+function changePage(){
+page = parseInt(document.getElementById("pageSelect").value);
+render();
+}
+
+/* =========================
+VIEW SWITCH
+========================= */
+function setView(v){
+document.getElementById("view").style.display =
+(v==="table")?"block":"none";
+}
+
+/* INIT */
+render();
+
+</script>
+
+</body>
+</html>
